@@ -1,0 +1,122 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="橘子清单" Width="444" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize"
+ Background="Transparent" AllowsTransparency="True" ShowInTaskbar="True" ShowActivated="True"
+ FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#50392F" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#765444"/>
+   <Setter Property="Padding" Value="9,5"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Grid>
+      <Border CornerRadius="9" Background="{TemplateBinding Background}"/>
+      <Border Name="hover" CornerRadius="9" Background="Transparent"/>
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hover" Property="Background" Value="#13AB5425"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="hover" Property="Background" Value="#23A4471B"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#B94F2D"/><Setter Property="Foreground" Value="#FFFCF7"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="18">
+  <Border Background="#FFFBF5" CornerRadius="22" IsHitTestVisible="False" CacheMode="BitmapCache">
+   <Border.Effect><DropShadowEffect Color="#412214" ShadowDepth="4" BlurRadius="16" Opacity="0.23" Direction="270"/></Border.Effect>
+  </Border>
+  <Border Background="#FFFBF5" CornerRadius="22">
+  <StackPanel>
+   <Grid>
+   <Border Name="Banner" Height="136" CornerRadius="22,22,0,0" Cursor="SizeAll" ToolTip="按住拖动管理窗口">
+    <StackPanel Margin="25,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+     <StackPanel Orientation="Horizontal">
+      <Path Stroke="#B2562A" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"
+       Data="M9,0 L9,2 M9,16 L9,18 M0,9 L2,9 M16,9 L18,9 M2.6,2.6 L4,4 M14,14 L15.4,15.4 M2.6,15.4 L4,14 M14,4 L15.4,2.6 M13.4,9 A4.4,4.4 0 1 1 4.6,9 A4.4,4.4 0 1 1 13.4,9"/>
+      <TextBlock Name="Week" Margin="8,0,0,0" FontWeight="DemiBold" Foreground="#A14C28" FontSize="14"/>
+     </StackPanel>
+     <TextBlock Name="Day" FontSize="27" FontWeight="Bold" Margin="-1,5,0,0" Foreground="#593420"/>
+    </StackPanel>
+   </Border>
+   <Button Name="HideEditor" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0" Width="29" Height="29" Padding="0" Background="#DDFFF7E9" ToolTip="收起应用，保留壁纸待办和提醒" AutomationProperties.Name="收起应用">
+    <Path Data="M1,1 L12,12 M12,1 L1,12" Stroke="#704128" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+   </Button>
+   </Grid>
+   <Grid Margin="17,14,17,13">
+    <StackPanel Orientation="Horizontal">
+     <Button Name="Tasks" FontSize="16" FontWeight="DemiBold" Padding="9,6">
+      <StackPanel Orientation="Horizontal"><TextBlock Text="待办"/>
+       <Border CornerRadius="10" Margin="6,1,0,1" Background="#F6DEC9" MinWidth="22" Padding="5,0"><TextBlock Name="Count" VerticalAlignment="Center" Foreground="#9A4625" FontSize="12" HorizontalAlignment="Center"/></Border>
+      </StackPanel>
+     </Button>
+     <Button Name="History" Content="完成记录" Margin="6,0,0,0" FontSize="15"/>
+    </StackPanel>
+    <Button Name="Options" HorizontalAlignment="Right" Width="36" ToolTip="设置与退出" AutomationProperties.Name="设置与退出" Padding="0">
+     <Path Fill="#775444" Data="M4,3 A2,2 0 1 1 0,3 A2,2 0 1 1 4,3 M12,3 A2,2 0 1 1 8,3 A2,2 0 1 1 12,3 M20,3 A2,2 0 1 1 16,3 A2,2 0 1 1 20,3"/>
+    </Button>
+   </Grid>
+   <StackPanel Name="Composer" Margin="20,0,20,0">
+    <Border Name="InputBox" Background="#FFF" BorderBrush="#E8CDB8" BorderThickness="1.2" CornerRadius="13" Padding="11,5,5,5">
+     <DockPanel>
+      <Button Name="Submit" DockPanel.Dock="Right" Style="{StaticResource primary}" Width="36" Height="36" Padding="0" ToolTip="添加待办  Enter" AutomationProperties.Name="添加或保存">
+       <Path Name="SubmitShape" Data="M0,8 L16,8 M8,0 L8,16" Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+      </Button>
+      <Button Name="Schedule" DockPanel.Dock="Right" Width="37" Padding="0" Margin="0,0,4,0" ToolTip="设置提醒时间" AutomationProperties.Name="设置提醒时间">
+       <Path Name="Clock" Data="M10,1 A9,9 0 1 1 9.99,1 M10,5 L10,10 L13.5,12" Stroke="#896652" StrokeLineJoin="Round" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+      </Button>
+      <Grid>
+       <TextBlock Text="记一件要做的事…" Name="Hint" Margin="3,0,0,0" VerticalAlignment="Center" Foreground="#997F70" IsHitTestVisible="False"/>
+       <TextBox Name="Input" AutomationProperties.Name="待办内容" VerticalContentAlignment="Center" FontSize="15" Background="Transparent" BorderThickness="0" Padding="0" MaxLength="240" Foreground="#452C21" CaretBrush="#B94F2D"/>
+      </Grid>
+     </DockPanel>
+    </Border>
+    <Border Name="When" Visibility="Collapsed" Background="#FAEEDF" CornerRadius="10" Margin="0,7,0,0" Padding="9,8">
+     <StackPanel>
+      <StackPanel Orientation="Horizontal">
+       <TextBlock Text="提醒" VerticalAlignment="Center" Margin="4,0,10,0"/>
+       <DatePicker Name="Date" Width="144" VerticalContentAlignment="Center" Language="zh-CN" SelectedDateFormat="Short"/>
+       <TextBox Name="Time" Width="68" MaxLength="5" Margin="7,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#DCBBA4" ToolTip="24 小时制，例如 18:30" AutomationProperties.Name="提醒时分"/>
+       <Button Name="ClearTime" Content="取消提醒" Padding="5,5" FontSize="13"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+       <Button Name="Soon" Content="10 分钟后" FontSize="13"/>
+       <Button Name="Later" Content="1 小时后" FontSize="13"/>
+       <Button Name="Tomorrow" Content="明早 9 点" FontSize="13"/>
+      </StackPanel>
+     </StackPanel>
+    </Border>
+    <TextBlock Name="Warning" Foreground="#AC361B" Margin="4,6" TextWrapping="Wrap" Visibility="Collapsed" FontSize="13"/>
+    <DockPanel Name="EditBar" Visibility="Collapsed" Margin="0,4,0,0">
+     <Button Name="Delete" Content="删除" HorizontalAlignment="Left" Foreground="#A4402B"/>
+     <Button Name="Cancel" Content="取消编辑" HorizontalAlignment="Right"/>
+    </DockPanel>
+   </StackPanel>
+   <StackPanel Name="Summary" Margin="21,0,21,0" Visibility="Collapsed"/>
+   <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="14,9,14,0" MaxHeight="350" Focusable="False">
+    <StackPanel Name="List"/>
+   </ScrollViewer>
+   <Border Name="Foot" BorderThickness="0,1,0,0" BorderBrush="#F1E3D5" Margin="21,8,21,0" Padding="2,12,2,15">
+    <Grid Height="26">
+     <DockPanel Name="Progress">
+      <TextBlock Name="Done" FontSize="13" Foreground="#785B4C" VerticalAlignment="Center" DockPanel.Dock="Left" Margin="0,0,14,0"/>
+      <TextBlock Name="LeftCount" Foreground="#896B59" FontSize="13" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="14,0,0,0"/>
+      <Border Name="Track" Background="#F1E6D9" Height="6" CornerRadius="3">
+       <Border HorizontalAlignment="Left" Name="Fill" Background="#D67A4C" CornerRadius="3"/>
+      </Border>
+     </DockPanel>
+     <DockPanel Name="UndoBar" Visibility="Collapsed">
+      <Button Name="Undo" DockPanel.Dock="Right" Padding="9,2" Content="撤销" Foreground="#AD4928" FontWeight="Bold"/>
+      <TextBlock Name="Feedback" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </Grid>
+   </Border>
+  </StackPanel>
+  </Border>
+ </Grid>
+</Window>

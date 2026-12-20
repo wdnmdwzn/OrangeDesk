@@ -1,0 +1,14 @@
+*.exe
+*.log
+*.bak
+*.pdb
+*.ico
+tasks.xml*
+/*.png
+/src/*.png
+!/src/morning.png
+.vs/
+bin/
+obj/
+Thumbs.db
+Desktop.ini
